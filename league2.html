@@ -102,6 +102,11 @@
 @media(max-width:900px){.dashboard2{grid-template-areas:"rank" "prize" "bracket" "upper";grid-template-columns:1fr}.rank2{min-height:0}.prize2{min-height:210px}.bracket2 .tournament{grid-template-columns:minmax(0,1.15fr) 26px minmax(0,.85fr) minmax(0,.9fr)}.prizeScene{height:185px}.shirt3D{height:180px;width:180px}}
 @media(max-width:480px){.prize2{grid-template-columns:1fr 1fr}.prizeWords h2{font-size:19px}.prizeTitle{font-size:19px}.shirt3D{width:158px;height:158px}.bracket2 .tournament{gap:4px;grid-template-columns:1.05fr 13px .9fr .9fr}.bracket2 .connector:after{right:-17px;font-size:14px}.bracket2 .bracketMatch{font-size:11px;padding:5px 2px}.bracket2 .champion{padding:4px}.bracket2 .champion .cup{display:none}}
 @media(prefers-reduced-motion:reduce){.shirt3D,.prizeOrbit{animation:none}}
+
+/* 3D 전시 교체: 기존 상품 전시 크기/다른 패널은 변경하지 않음 */
+.shirtModel3D{width:100%;height:100%;position:relative;z-index:2;overflow:hidden;touch-action:pan-y}
+.shirtModel3D canvas{width:100%;height:100%;display:block}
+.shirtLoading{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:11px;color:#a6d9ab;white-space:nowrap}
 </style></head><body>
 <header><div class="brand"><img src="logo.png" alt="DDM KOREAN SERIES 로고"><h1>DDM KOREAN SERIES</h1><div class="brandExtra"><div class="eyebrow">2026 DDM VOLLEYBALL</div><div class="sub">2026학년도 3학년 구기 한마당 · 2차 리그</div></div></div></header>
 <main class="wrap">
@@ -109,7 +114,7 @@
   <section class="panel rank2"><h2>🏆 현재 순위 <small>경기 결과 입력 시 자동 갱신</small></h2><div class="rankZone"><table class="rank"><thead><tr><th>순위</th><th>학급</th><th>승</th><th>패</th><th>승률</th><th>경기수</th></tr></thead><tbody id="rank"></tbody></table><div class="rankWatermark upper">2차<br>상위<br>리그<br>진출</div></div></section>
   <section class="panel prize2">
     <div class="prizeWords"><div class="prizeOverline">DDM KOREAN SERIES 2026</div><h2>👑 1위 상품</h2><div class="prizeTitle">CHAMPION<br>2026</div><div class="prizeDesc">우승 기념 한정 티셔츠</div><div class="prizeHint">360° ROTATING SHOWCASE</div></div>
-    <div class="prizeScene" aria-label="DDM CHAMPION 2026 로고가 인쇄된 흰색 티셔츠가 360도 회전하는 상품 전시"><div class="prizeHalo"></div><div class="shirt3D"><div class="shirtFace shirtFront"><img src="champion-shirt-front.png" alt="DDM CHAMPION 2026 로고가 인쇄된 흰색 티셔츠 앞면"></div><div class="shirtFace shirtBack"><img src="champion-shirt-back.png" alt="흰색 티셔츠 뒷면"></div></div><div class="prizeOrbit"></div></div>
+    <div class="prizeScene" aria-label="실제 입체 3D 흰색 티셔츠, 앞면 DDM CHAMPION 2026 로고와 무지 뒷면이 자동으로 360도 회전하는 상품 전시"><div class="prizeHalo"></div><div class="shirtModel3D" id="shirtModel3D" role="img" aria-label="DDM CHAMPION 2026 로고 티셔츠 3D 회전 모델"><span class="shirtLoading">3D 티셔츠 불러오는 중…</span></div><div class="prizeOrbit"></div></div>
   </section>
   <section class="panel bracket2"><h2>🏆 패자부활전 토너먼트 <small>총 3경기 (준결승 2경기, 결승 1경기)</small></h2>
     <div class="tournament"><div class="semis"><button class="bracketMatch" id="semiP1" type="button"></button><button class="bracketMatch" id="semiP2" type="button"></button></div><div class="connector" aria-hidden="true"></div><button class="bracketMatch" id="finalP" type="button"></button><div class="champion"><span class="cup">🏅</span><div><small>패자부활전 진출 반</small><div class="name" id="championName">—</div></div><span class="cup">🏅</span></div></div>
@@ -231,4 +236,97 @@ function startBallMotion() {
 }
 
 renderAll();startBallMotion();connectFirebase();window.addEventListener('resize',positionWatermarks);
-</script></body></html>
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+<script type="module">
+// 실제 glTF 3D 티셔츠: 이 블록은 Firebase/리그 계산 코드와 독립적입니다.
+const holder=document.getElementById('shirtModel3D');
+if(holder){
+  (async()=>{
+    try{
+      const THREE=await import('three');
+      const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+      const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+      renderer.setClearColor(0x000000,0);
+      renderer.outputColorSpace=THREE.SRGBColorSpace;
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure=1.42;
+      holder.replaceChildren(renderer.domElement);
+      const scene=new THREE.Scene();
+      const camera=new THREE.PerspectiveCamera(35,1,0.1,100);
+      camera.position.set(0,.02,5.45);
+      camera.lookAt(0,-.05,0);
+      scene.add(new THREE.HemisphereLight(0xf5fbff,0x6d7975,2.7));
+      const key=new THREE.DirectionalLight(0xffffff,3.4);key.position.set(-3,5,7);scene.add(key);
+      const fill=new THREE.DirectionalLight(0xb7ecde,1.5);fill.position.set(4,1,-4);scene.add(fill);
+      const rig=new THREE.Group();scene.add(rig);
+      const model=await new GLTFLoader().loadAsync('./champion-shirt-3d.glb');
+      model.scene.traverse(obj=>{
+        if(obj.isMesh){
+          obj.material=new THREE.MeshStandardMaterial({color:0xf6f7f8,roughness:.87,metalness:0,side:THREE.DoubleSide});
+          obj.castShadow=false;
+          obj.receiveShadow=false;
+        }
+      });
+      rig.add(model.scene);
+      // 실제 가슴의 곡률에 맞춰 로고를 휘어진 3D 표면에 부착 (뒷면은 무지 흰색).
+      const logo=new THREE.TextureLoader().load('./champion-logo.png');
+      logo.colorSpace=THREE.SRGBColorSpace;
+      logo.anisotropy=8;
+      const vertices=[],uv=[],tri=[];
+      const NX=36,NY=40;
+      const profile=[[-1.13,.725,.285],[-1.08,.735,.30],[-.94,.70,.305],[-.78,.705,.295],[-.53,.697,.30],[-.25,.71,.305],[0,.752,.325],[.30,.78,.335],[.57,.81,.345],[.69,.815,.34],[.79,.77,.325]];
+      function bounds(y){
+        for(let i=1;i<profile.length;i++)if(y<=profile[i][0]){
+          const a=profile[i-1],b=profile[i];const t=(y-a[0])/(b[0]-a[0]);
+          return [a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+        }
+        return [profile[profile.length-1][1],profile[profile.length-1][2]];
+      }
+      for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++){
+        const u=i/NX,v=j/NY;
+        const x=(u-.5)*1.13,y=-.62+v*1.19;
+        const [w,d]=bounds(y);
+        const z=d*Math.sqrt(Math.max(.04,1-(x/w)*(x/w)))+.036;
+        vertices.push(x,y,z);
+        uv.push(u,v);
+      }
+      for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){
+        const a=j*(NX+1)+i,b=a+1,c=a+NX+1,d=c+1;
+        tri.push(a,b,c,b,d,c);
+      }
+      const mesh=new THREE.BufferGeometry();
+      mesh.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+      mesh.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+      mesh.setIndex(tri);mesh.computeVertexNormals();
+      const logoMat=new THREE.MeshBasicMaterial({map:logo,transparent:true,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+      rig.add(new THREE.Mesh(mesh,logoMat));
+      const resize=()=>{
+        const w=Math.max(1,holder.clientWidth),h=Math.max(1,holder.clientHeight);
+        renderer.setSize(w,h,false);
+        camera.aspect=w/h;
+        camera.position.z=Math.max(4.6,3.25/(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*2))*Math.max(1,h/w*.85);
+        camera.updateProjectionMatrix();
+      };
+      resize();
+      const observer=new ResizeObserver(resize);observer.observe(holder);
+      const clock=new THREE.Clock();
+      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      rig.rotation.y=-.25;
+      function frame(){
+        requestAnimationFrame(frame);
+        const dt=Math.min(clock.getDelta(),.05);
+        if(!reduced&&document.visibilityState==='visible')rig.rotation.y+=dt*.56;
+        renderer.render(scene,camera);
+      }
+      frame();
+    }catch(error){
+      console.error('3D 티셔츠 로딩 오류:',error);
+      holder.textContent='3D 모델을 표시하지 못했습니다. 파일 및 인터넷 연결을 확인하세요.';
+      holder.style.fontSize='11px';holder.style.color='#bad9c2';
+    }
+  })();
+}
+</script>
+</body></html>
