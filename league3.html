@@ -73,6 +73,16 @@ header{border-bottom:1px solid var(--line)}.headInner{max-width:1900px;margin:au
 #grade2 .seatField label{display:none}
 #grade2 .seatField input{padding:3px 1px}
 @media(max-width:630px){#grade2 .seatRow{grid-template-columns:1fr}}
+
+/* TV 화면 미세 조정: 2학년 일정/관람 행 높이 통일 */
+@media(min-width:1151px){
+  #grade2 .scheduleMini,#grade2 .seatPanel{display:flex;flex-direction:column;min-height:0}
+  #grade2 .scheduleMini .miniList,#grade2 .seatRows{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));flex:1;min-height:0;gap:4px}
+  #grade2 .miniGame,#grade2 .seatRow{min-height:0;height:100%;align-content:center}
+  #grade2 .seatRows{margin-top:5px}
+}
+/* 경기 네모 테두리 두께는 유지하고, 경기 사이 연결선만 얇게 */
+.lineLink,.lineLink.ready{stroke-width:1.45;opacity:.88}
 </style>
 </head>
 <body>
@@ -173,7 +183,7 @@ function node(svg,{id,x,y,w=175,h=62}){
 }
 function renderBalanced(g){
  const svg=document.getElementById(g==='g1'?'bracketG1':'bracketG2');svg.replaceChildren();
- const qIds=rounds[g][0], nodeW=137, nodeH=42;
+ const qIds=rounds[g][0], nodeW=137, nodeH=49;
  const centers=[95,277,459,641];
  const base=[];
  for(let i=0;i<4;i++){
@@ -201,12 +211,12 @@ function renderG3(){
  // 3학년: 4위 7반 vs 패자부활전 1반(1반 승) → 3위 5반 → 2위 8반 → 1위 2반.
  // 결과 및 Firebase 문서 ID(G3_W/Q/S/F)는 변경하지 않습니다.
  const stages=[
-  {id:'G3_W',label:'와일드카드',seed:7,challenger:1,x:8,y:120},
-  {id:'G3_Q',label:'준플레이오프',seed:5,challenger:winner('G3_W'),x:163,y:92},
-  {id:'G3_S',label:'플레이오프',seed:8,challenger:winner('G3_Q'),x:318,y:64},
-  {id:'G3_F',label:'결승전',seed:2,challenger:winner('G3_S'),x:473,y:36}
+  {id:'G3_W',label:'와일드카드',seed:7,challenger:1,x:8,y:111},
+  {id:'G3_Q',label:'준플레이오프',seed:5,challenger:winner('G3_W'),x:177,y:81},
+  {id:'G3_S',label:'플레이오프',seed:8,challenger:winner('G3_Q'),x:346,y:51},
+  {id:'G3_F',label:'결승전',seed:2,challenger:winner('G3_S'),x:515,y:21}
  ];
- const boxW=121,boxH=27,space=4;
+ const boxW=121,boxH=27,space=12;
  const nodes=[];
  // 연결선은 네모칸 뒤에 먼저 그립니다.
  for(let i=0;i<stages.length-1;i++){
@@ -217,7 +227,7 @@ function renderG3(){
    svg.appendChild(el('path',{d:`M${x1} ${y1} H${mx} V${y2} H${x2}`,class:`lineLink ${winner(a.id)?'ready':''}`}));
  }
  // 결승의 승자는 오른쪽 왕관으로 연결합니다.
- svg.appendChild(el('path',{d:`M${stages[3].x+boxW} ${stages[3].y+boxH+space+boxH/2} H638`,class:'lineLink'}));
+ svg.appendChild(el('path',{d:`M${stages[3].x+boxW} ${stages[3].y+boxH+space+boxH/2} H658`,class:'lineLink'}));
  for(const s of stages){
    const o=score(s.id),played=!!o||s.id==='G3_W';
    const group=el('g',{class:`svgNode${played?' ready':''}`,tabindex:0,role:'button',
