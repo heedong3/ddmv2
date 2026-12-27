@@ -67,6 +67,12 @@ header{border-bottom:1px solid var(--line)}.headInner{max-width:1900px;margin:au
 .svgNode rect{stroke-width:2.8}
 .lineLink{stroke-width:3.3}
 /* 미확정 대진은 아무 글자도 없는 빈 경기칸으로 표시 */
+/* 2학년 관람 신청: 경기 날짜 및 대진 표시, 4칸을 한 줄에 유지 */
+#grade2 .seatRow{grid-template-columns:minmax(130px,1fr) minmax(0,1.45fr);padding:3px 5px;gap:5px}
+#grade2 .seatLabel{font-size:11px;font-weight:750;white-space:nowrap}
+#grade2 .seatField label{display:none}
+#grade2 .seatField input{padding:3px 1px}
+@media(max-width:630px){#grade2 .seatRow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -80,7 +86,7 @@ header{border-bottom:1px solid var(--line)}.headInner{max-width:1900px;margin:au
 <section class="grade" id="grade2">
  <div class="panel bracketPanel"><div class="barHead"><h2>🏆 2학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas" id="bracketG2" viewBox="0 0 740 215" aria-label="2학년 아래에서 위로 올라가는 토너먼트"></svg></div></div>
  <aside class="panel scheduleMini"><h2>📅 2학년 경기 일정</h2><div class="miniList" id="scheduleG2"></div></aside>
- <aside class="panel seatPanel"><h2>👀 2학년 관람 신청 <small>경기당 4개 반</small></h2><div class="seatRows" id="seatsG2"></div><div class="seatNote">관람 1~4 칸은 각 경기별로 Firebase에 저장됩니다.</div></aside>
+ <aside class="panel seatPanel"><h2>👀 2학년 관람 신청 <small>경기당 4개 반</small></h2><div class="seatRows" id="seatsG2"></div><div class="seatNote">경기별 관람 학급 4칸이 각각 Firebase에 저장됩니다.</div></aside>
 </section>
 <section class="grade" id="grade3">
  <div class="panel bracketPanel"><div class="barHead"><h2>🏆 3학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas long" id="bracketG3" viewBox="0 0 740 215" aria-label="3학년 아래에서 위로 올라가는 단계별 토너먼트"></svg></div></div>
@@ -208,8 +214,42 @@ function renderG3(){
  label(svg,center,17,'👑','award');
  svg.querySelectorAll('path').forEach(path=>svg.insertBefore(path,svg.firstChild));
 }
-const viewerGroups={g2:[['G2_Q','8강'],['G2_S','준결승'],['G2_F','결승']],g3:[['G3_W','와일드카드'],['G3_Q','준준결승'],['G3_S','준결승'],['G3_F','결승']]};
-function renderSeats(g){const host=document.getElementById(g==='g2'?'seatsG2':'seatsG3');const oldFocus=document.activeElement;const focusKey=oldFocus?.dataset?.seatid;const focusIndex=oldFocus?.dataset?.seatindex;host.replaceChildren();for(const [id,labelText] of viewerGroups[g]){const row=document.createElement('div');row.className='seatRow';const description=document.createElement('div');description.innerHTML=`<div class="seatLabel">${labelText}</div><div class="seatSub">4개 반 관람 입력</div>`;row.appendChild(description);const seats=document.createElement('div');seats.className='seats';for(let i=0;i<4;i++){const cell=document.createElement('div');cell.className='seatField';const lab=document.createElement('label');lab.textContent=`관람 ${i+1}`;const inp=document.createElement('input');inp.placeholder='';inp.maxLength=12;inp.value=(store.viewers[id]||[])[i]||'';inp.dataset.seatid=id;inp.dataset.seatindex=i;inp.setAttribute('aria-label',`${g==='g2'?'2':'3'}학년 ${labelText} 관람 ${i+1}`);inp.addEventListener('change',()=>{const prev=store.viewers[id]||['','','',''];prev[i]=inp.value.trim();store.viewers[id]=prev;localSave();cloudSave(id,{viewers:prev.slice()})});cell.append(lab,inp);seats.appendChild(cell)}row.appendChild(seats);host.appendChild(row)}if(focusKey){const focus=host.querySelector(`[data-seatid="${focusKey}"][data-seatindex="${focusIndex}"]`);focus?.focus({preventScroll:true})}}
+// 2학년 관람 신청은 경기별로 분리하며, 기존 3학년 관람 신청은 유지합니다.
+const viewerGroups={
+ g2:[['G2_Q4','12/24 · 5반 VS 1반'],['G2_Q1','12/24 · 3반 VS 2반'],['G2_Q2','12/28 · 7반 VS 6반'],['G2_Q3','12/28 · 8반 VS 4반']],
+ g3:[['G3_W','와일드카드'],['G3_Q','준준결승'],['G3_S','준결승'],['G3_F','결승']]
+};
+function renderSeats(g){
+ const host=document.getElementById(g==='g2'?'seatsG2':'seatsG3');
+ const oldFocus=document.activeElement;
+ const focusKey=oldFocus?.dataset?.seatid,focusIndex=oldFocus?.dataset?.seatindex;
+ host.replaceChildren();
+ for(const [id,labelText] of viewerGroups[g]){
+  const row=document.createElement('div');row.className='seatRow';
+  const description=document.createElement('div');
+  description.innerHTML=g==='g2'?`<div class="seatLabel">${labelText}</div>`:`<div class="seatLabel">${labelText}</div><div class="seatSub">4개 반 관람 입력</div>`;
+  row.appendChild(description);
+  const seats=document.createElement('div');seats.className='seats';
+  for(let i=0;i<4;i++){
+   const cell=document.createElement('div');cell.className='seatField';
+   const lab=document.createElement('label');lab.textContent=g==='g2'?'':`관람 ${i+1}`;
+   const inp=document.createElement('input');inp.placeholder='';inp.maxLength=12;
+   inp.value=(store.viewers[id]||[])[i]||'';
+   inp.dataset.seatid=id;inp.dataset.seatindex=i;
+   inp.setAttribute('aria-label',`${g==='g2'?'2':'3'}학년 ${labelText} 관람 ${i+1}`);
+   inp.addEventListener('change',()=>{
+    const prev=store.viewers[id]||['','','',''];prev[i]=inp.value.trim();
+    store.viewers[id]=prev;localSave();cloudSave(id,{viewers:prev.slice()});
+   });
+   cell.append(lab,inp);seats.appendChild(cell);
+  }
+  row.appendChild(seats);host.appendChild(row);
+ }
+ if(focusKey){
+  const focus=host.querySelector(`[data-seatid="${focusKey}"][data-seatindex="${focusIndex}"]`);
+  focus?.focus({preventScroll:true});
+ }
+}
 const scheduleDayName=date=>['일','월','화','수','목','금','토'][new Date(date+'T12:00:00').getDay()];
 const scheduleEntries=FIXTURES;
 function renderSchedule(){
