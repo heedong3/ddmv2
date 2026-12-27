@@ -86,12 +86,12 @@ header{border-bottom:1px solid var(--line)}.headInner{max-width:1900px;margin:au
 <section class="grade" id="grade2">
  <div class="panel bracketPanel"><div class="barHead"><h2>🏆 2학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas" id="bracketG2" viewBox="0 0 740 215" aria-label="2학년 아래에서 위로 올라가는 토너먼트"></svg></div></div>
  <aside class="panel scheduleMini"><h2>📅 2학년 경기 일정</h2><div class="miniList" id="scheduleG2"></div></aside>
- <aside class="panel seatPanel"><h2>👀 2학년 관람 신청 <small>경기당 4개 반</small></h2><div class="seatRows" id="seatsG2"></div><div class="seatNote">경기별 관람 학급 4칸이 각각 Firebase에 저장됩니다.</div></aside>
+ <aside class="panel seatPanel"><h2>👀 2학년 관람 신청 <small>경기당 4개 반</small></h2><div class="seatRows" id="seatsG2"></div></aside>
 </section>
 <section class="grade" id="grade3">
- <div class="panel bracketPanel"><div class="barHead"><h2>🏆 3학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas long" id="bracketG3" viewBox="0 0 740 215" aria-label="3학년 아래에서 위로 올라가는 단계별 토너먼트"></svg></div></div>
+ <div class="panel bracketPanel"><div class="barHead"><h2>🏆 3학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas long" id="bracketG3" viewBox="0 0 740 215" aria-label="3학년 와일드카드부터 결승까지 오른쪽 위로 올라가는 토너먼트"></svg></div></div>
  <aside class="panel scheduleMini"><h2>📅 3학년 경기 일정</h2><div class="miniList" id="scheduleG3"></div></aside>
- <aside class="panel seatPanel"><h2>👀 3학년 관람 신청 <small>경기당 4개 반</small></h2><div class="seatRows" id="seatsG3"></div><div class="seatNote">와일드카드부터 결승까지 각 경기별로 따로 저장됩니다.</div></aside>
+ <aside class="panel seatPanel"><h2>👀 3학년 관람 신청 <small>경기당 4개 반</small></h2><div class="seatRows" id="seatsG3"></div></aside>
 </section>
 <div id="syncStatus" class="status" aria-live="polite">Firebase 연결 확인 중…</div>
 </main><div class="footer">2026 DDM KOREAN SERIES by Hee</div>
@@ -198,21 +198,45 @@ function renderBalanced(g){
 }
 function renderG3(){
  const svg=document.getElementById('bracketG3');svg.replaceChildren();
- const center=370,w=164,h=36;
+ // 3학년: 4위 7반 vs 패자부활전 1반(1반 승) → 3위 5반 → 2위 8반 → 1위 2반.
+ // 결과 및 Firebase 문서 ID(G3_W/Q/S/F)는 변경하지 않습니다.
  const stages=[
-   {id:'G3_W',y:166},
-   {id:'G3_Q',y:119},
-   {id:'G3_S',y:72},
-   {id:'G3_F',y:25}
+  {id:'G3_W',label:'와일드카드',seed:7,challenger:1,x:8,y:120},
+  {id:'G3_Q',label:'준플레이오프',seed:5,challenger:winner('G3_W'),x:163,y:92},
+  {id:'G3_S',label:'플레이오프',seed:8,challenger:winner('G3_Q'),x:318,y:64},
+  {id:'G3_F',label:'결승전',seed:2,challenger:winner('G3_S'),x:473,y:36}
  ];
- let prev=null;
- for(const item of stages){
-   const current=node(svg,{id:item.id,x:center-w/2,y:item.y,w,h});
-   if(prev)svg.appendChild(el('path',{d:`M${prev.cx} ${prev.top} V${current.bottom}`,class:`lineLink ${winner(prev.id)?'ready':''}`}));
-   prev={...current,id:item.id};
+ const boxW=121,boxH=27,space=4;
+ const nodes=[];
+ // 연결선은 네모칸 뒤에 먼저 그립니다.
+ for(let i=0;i<stages.length-1;i++){
+   const a=stages[i],b=stages[i+1];
+   const x1=a.x+boxW,y1=a.y+boxH+space+boxH/2;
+   const x2=b.x,y2=b.y+boxH+space+boxH/2;
+   const mx=(x1+x2)/2;
+   svg.appendChild(el('path',{d:`M${x1} ${y1} H${mx} V${y2} H${x2}`,class:`lineLink ${winner(a.id)?'ready':''}`}));
  }
- label(svg,center,17,'👑','award');
- svg.querySelectorAll('path').forEach(path=>svg.insertBefore(path,svg.firstChild));
+ // 결승의 승자는 오른쪽 왕관으로 연결합니다.
+ svg.appendChild(el('path',{d:`M${stages[3].x+boxW} ${stages[3].y+boxH+space+boxH/2} H638`,class:'lineLink'}));
+ for(const s of stages){
+   const o=score(s.id),played=!!o||s.id==='G3_W';
+   const group=el('g',{class:`svgNode${played?' ready':''}`,tabindex:0,role:'button',
+     'aria-label':`${s.label} ${fmt(s.seed)} 대 ${fmt(s.challenger)}`});
+   label(group,s.x+boxW/2,s.y-6,s.label,'roundLabel');
+   for(let i=0;i<2;i++){
+     const y=s.y+i*(boxH+space),n=i===0?s.seed:s.challenger;
+     group.appendChild(el('rect',{x:s.x,y,width:boxW,height:boxH,rx:5}));
+     if(known(n))group.appendChild(el('text',{x:s.x+boxW/2,y:y+18,class:'teams','text-anchor':'middle'},fmt(n)));
+   }
+   if(played){
+     label(group,s.x+boxW/2,s.y+boxH*2+space+13,s.id==='G3_W'?'1반 승':scoreLabel(s.id),'result');
+   }
+   group.addEventListener('click',()=>openScore(s.id));
+   group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScore(s.id)}});
+   svg.appendChild(group);
+ }
+ // 우승 반 이름 대신 왕관만 표시 (경기 결과는 결승 칸에 남음).
+ label(svg,677,80,'👑','award');
 }
 // 2학년 관람 신청은 경기별로 분리하며, 기존 3학년 관람 신청은 유지합니다.
 const viewerGroups={
