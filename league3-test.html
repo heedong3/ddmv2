@@ -84,23 +84,40 @@ header{height:78px;border-bottom:1px solid #294a36;background:#0b1911}
 @media(max-width:1100px){#gradesContainer{height:auto;min-height:0;display:flex;flex-direction:column}.grade{grid-template-columns:1.4fr 1fr;min-height:250px}.bracketPanel{grid-column:1/-1;min-height:200px}.bracketCanvas,.bracketCanvas.long{height:185px}.seatPanel,.prizeBox{min-height:210px}}
 @media(max-width:640px){header{height:auto;min-height:64px}.headInner{padding:8px;gap:8px}.headInner img{width:47px;height:47px}.headInner h1{font-size:19px}.subTitle{margin-left:2px;padding-left:8px}.eyebrow{font-size:8px;letter-spacing:0}.subTitle p{font-size:9px}.wrap{padding:7px}.grade{display:flex;flex-direction:column;gap:7px}.bracketPanel{min-height:190px}.scheduleMini,.seatPanel,.prizeBox{min-height:170px}.seatRow,#grade2 .seatRow{grid-template-columns:105px minmax(0,1fr)}.panel h2{font-size:16px}.miniGame{min-height:46px}}
 
+/* 경기 일정: 날짜·교시 / 대진 한 줄 + 오른쪽 승리반 배지 */
+.miniGame{grid-template-columns:minmax(0,1fr) minmax(76px,auto);gap:7px}
+.miniSummary{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap}
+.miniDate{font-size:11px;flex-shrink:0;overflow:visible;text-overflow:clip}
+.miniTeams{font-size:clamp(11px,.86vw,15px);font-weight:720;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.miniGame .winBadge{background:#b7f64c;color:#142509;border:1px solid #ceff83;border-radius:7px;padding:7px 5px;white-space:nowrap;font-size:12px;font-weight:850;cursor:pointer;min-width:78px}
+.miniGame .winBadge:disabled{background:#2e583c;color:#a6c4a6;opacity:.7;cursor:default}
+.miniGame .miniResult{font-size:10px;margin-top:3px}
+.nodeDate{fill:#aad0b1;font:500 11px system-ui,'Malgun Gothic',sans-serif;pointer-events:none}
+#grade2 .scheduleMini,#grade2 .seatPanel{height:100%;min-height:0}
+#grade2 .miniList,#grade2 .seatRows{height:100%;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
+#grade2 .miniList{display:grid;overflow:hidden}
+#grade2 .miniGame{flex:none;min-height:0}
+#grade2 .seatRows{flex:1}
+@media(max-width:1100px){#grade2 .scheduleMini,#grade2 .seatPanel{height:auto;min-height:200px}}
+@media(max-width:640px){.miniSummary{flex-wrap:wrap;gap:2px}.miniTeams{width:100%}}
+
 </style>
 </head>
 <body>
 <header><div class="headInner"><img src="logo.png" alt="DDM KOREAN SERIES 로고"><h1>DDM KOREAN SERIES</h1><div class="subTitle"><div class="eyebrow">2026 DDM VOLLEYBALL</div><p>2026학년도 구기 한마당 · 학년별 토너먼트</p></div></div></header>
 <main class="wrap"><div id="gradesContainer">
 <section class="grade" id="grade1">
- <div class="panel bracketPanel"><div class="barHead"><h2>🏆 1학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas" id="bracketG1" viewBox="0 0 740 215" aria-label="1학년 아래에서 위로 올라가는 토너먼트"></svg></div></div>
+ <div class="panel bracketPanel"><div class="barHead"><h2>🏆 1학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas" id="bracketG1" viewBox="0 0 740 248" aria-label="1학년 아래에서 위로 올라가는 토너먼트"></svg></div></div>
  <aside class="panel scheduleMini"><h2>📅 1학년 경기 일정</h2><div class="miniList" id="scheduleG1"></div></aside>
  <aside class="panel prizeBox"><h2>👑 우승 상품 · 1·2·3학년 공통</h2><div class="prizeCenter"><img class="prizeImage" src="champion-shirt-front.png" alt="DDM CHAMPION 2026 우승 기념 티셔츠" onerror="this.style.display='none'"><div class="prizeWords"><div class="laurel">🏆</div><strong>우승 티셔츠</strong><p>DDM CHAMPION 2026</p></div></div></aside>
 </section>
 <section class="grade" id="grade2">
- <div class="panel bracketPanel"><div class="barHead"><h2>🏆 2학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas" id="bracketG2" viewBox="0 0 740 215" aria-label="2학년 아래에서 위로 올라가는 토너먼트"></svg></div></div>
+ <div class="panel bracketPanel"><div class="barHead"><h2>🏆 2학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas" id="bracketG2" viewBox="0 0 740 248" aria-label="2학년 아래에서 위로 올라가는 토너먼트"></svg></div></div>
  <aside class="panel scheduleMini"><h2>📅 2학년 경기 일정</h2><div class="miniList" id="scheduleG2"></div></aside>
  <aside class="panel seatPanel"><h2>👀 2학년 관람 신청 </h2><div class="seatRows" id="seatsG2"></div></aside>
 </section>
 <section class="grade" id="grade3">
- <div class="panel bracketPanel"><div class="barHead"><h2>🏆 3학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas long" id="bracketG3" viewBox="0 0 740 215" aria-label="3학년 와일드카드부터 결승까지 오른쪽 위로 올라가는 토너먼트"></svg></div></div>
+ <div class="panel bracketPanel"><div class="barHead"><h2>🏆 3학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas long" id="bracketG3" viewBox="0 0 740 248" aria-label="3학년 와일드카드부터 결승까지 오른쪽 위로 올라가는 토너먼트"></svg></div></div>
  <aside class="panel scheduleMini"><h2>📅 3학년 경기 일정</h2><div class="miniList" id="scheduleG3"></div></aside>
  <aside class="panel seatPanel"><h2>👀 3학년 관람 신청 </h2><div class="seatRows" id="seatsG3"></div></aside>
 </section>
@@ -151,7 +168,7 @@ const score=id=>{const r=res(id);if(!Array.isArray(r)||!r.length)return null;con
 const winner=id=>id==='G3_W'?1:(score(id)?.winner??null);
 // 1·2학년은 세트 없이 최종 점수 한 번만 표시, 3학년은 기존 점수차 방식 유지.
 const isSingleScore=id=>id.startsWith('G1_')||id.startsWith('G2_');
-const scoreLabel=id=>{const outcome=score(id);if(!outcome)return '';if(isSingleScore(id)){const row=res(id)?.[0];return `${row[0]}:${row[1]} · ${outcome.winner}반 승`}return `${outcome.winner}반 승 · +${outcome.diff}점차`};
+const scoreLabel=id=>{const outcome=score(id);if(!outcome)return '';if(id.startsWith('G1_'))return `${outcome.winner}반 승 · ${outcome.diff}점차`;if(isSingleScore(id)){const row=res(id)?.[0];return `${row[0]}:${row[1]} · ${outcome.winner}반 승`}return `${outcome.winner}반 승 · +${outcome.diff}점차`};
 function teams(id){const a=getSlots('g1'),b=getSlots('g2'),c=getSlots('g3');switch(id){
  case 'G1_Q1':return [a[0],a[1]];case 'G1_Q2':return [a[2],a[3]];case 'G1_Q3':return [a[4],a[5]];
  case 'G1_S1':return [winner('G1_Q1'),winner('G1_Q2')];case 'G1_S2':return [winner('G1_Q3'),a[6]];case 'G1_F':return [winner('G1_S1'),winner('G1_S2')];
@@ -175,33 +192,34 @@ function node(svg,{id,x,y,w=175,h=62}){
    const played=s||id==='G3_W';
    const teamY=played?y+h*.42:y+h*.58;
    g.appendChild(el('text',{x:x+w/2,y:teamY,class:'teams','text-anchor':'middle'},`${fmt(t[0])}  VS  ${fmt(t[1])}`));
-   if(played)g.appendChild(el('text',{x:x+w/2,y:y+h*.80,class:'result','text-anchor':'middle'},id==='G3_W'?'1반 승':scoreLabel(id)));
+   if(played)g.appendChild(el('text',{x:x+w/2,y:y+h*.80,class:'result','text-anchor':'middle'},id==='G3_W'?'1반 승':`${s.winner}반 승 · ${s.diff}점차`));
  }
  g.addEventListener('click',()=>openScore(id));
  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScore(id)}});
  svg.appendChild(g);
+ label(svg,x+w/2,y+h+12,fixtureLabel(id),'nodeDate');
  return {cx:x+w/2,top:y,bottom:y+h};
 }
 function renderBalanced(g){
  const svg=document.getElementById(g==='g1'?'bracketG1':'bracketG2');svg.replaceChildren();
- const qIds=rounds[g][0], nodeW=137, nodeH=49;
+ const qIds=rounds[g][0], nodeW=137, nodeH=46;
  const centers=[95,277,459,641];
  const base=[];
  for(let i=0;i<4;i++){
    if(g==='g1'&&i===3){
-     label(svg,centers[i],171,'2반','award');
-     base.push({cx:centers[i],top:146,bottom:187,bye:true});continue;
+     label(svg,centers[i],195,'2반','award');
+     base.push({cx:centers[i],top:167,bottom:213,bye:true});continue;
    }
-   base.push(node(svg,{id:qIds[i],x:centers[i]-nodeW/2,y:145,w:nodeW,h:nodeH}));
+   base.push(node(svg,{id:qIds[i],x:centers[i]-nodeW/2,y:167,w:nodeW,h:nodeH}));
  }
  const semis=[];
  for(let i=0;i<2;i++){
    const cx=(base[2*i].cx+base[2*i+1].cx)/2;
-   const p=node(svg,{id:rounds[g][1][i],x:cx-nodeW/2,y:82,w:nodeW,h:nodeH});semis.push(p);
+   const p=node(svg,{id:rounds[g][1][i],x:cx-nodeW/2,y:96,w:nodeW,h:nodeH});semis.push(p);
    link(svg,base[2*i].cx,base[2*i].top,p.cx,p.bottom,!!winner(qIds[2*i]));
    link(svg,base[2*i+1].cx,base[2*i+1].top,p.cx,p.bottom,!!(g==='g1'&&i===1||winner(qIds[2*i+1])));
  }
- const top=node(svg,{id:rounds[g][2][0],x:370-nodeW/2,y:22,w:nodeW,h:nodeH});
+ const top=node(svg,{id:rounds[g][2][0],x:370-nodeW/2,y:24,w:nodeW,h:nodeH});
  for(const p of semis)link(svg,p.cx,p.top,top.cx,top.bottom);
  label(svg,370,14,'👑','award');
 
@@ -212,10 +230,10 @@ function renderG3(){
  // 3학년: 4위 7반 vs 패자부활전 1반(1반 승) → 3위 5반 → 2위 8반 → 1위 2반.
  // 결과 및 Firebase 문서 ID(G3_W/Q/S/F)는 변경하지 않습니다.
  const stages=[
-  {id:'G3_W',label:'와일드카드',seed:7,challenger:1,x:8,y:114},
-  {id:'G3_Q',label:'준플레이오프',seed:5,challenger:winner('G3_W'),x:183,y:84},
-  {id:'G3_S',label:'플레이오프',seed:8,challenger:winner('G3_Q'),x:358,y:54},
-  {id:'G3_F',label:'결승전',seed:2,challenger:winner('G3_S'),x:533,y:24}
+  {id:'G3_W',label:'와일드카드',seed:7,challenger:1,x:8,y:136},
+  {id:'G3_Q',label:'준플레이오프',seed:5,challenger:winner('G3_W'),x:183,y:98},
+  {id:'G3_S',label:'플레이오프',seed:8,challenger:winner('G3_Q'),x:358,y:60},
+  {id:'G3_F',label:'결승전',seed:2,challenger:winner('G3_S'),x:533,y:22}
  ];
  const boxW=116,boxH=27,space=13;
  const nodes=[];
@@ -239,8 +257,10 @@ function renderG3(){
      group.appendChild(el('rect',{x:s.x,y,width:boxW,height:boxH,rx:5}));
      if(known(n))group.appendChild(el('text',{x:s.x+boxW/2,y:y+18,class:'teams','text-anchor':'middle'},fmt(n)));
    }
+   const dateY=s.y+boxH*2+space+13;
+   label(group,s.x+boxW/2,dateY,fixtureLabel(s.id),'nodeDate');
    if(played){
-     label(group,s.x+boxW/2,s.y+boxH*2+space+13,s.id==='G3_W'?'1반 승':scoreLabel(s.id),'result');
+     label(group,s.x+boxW/2,dateY+13,s.id==='G3_W'?'1반 승':`${o.winner}반 승 · ${o.diff}점차`,'result');
    }
    group.addEventListener('click',()=>openScore(s.id));
    group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScore(s.id)}});
@@ -286,6 +306,7 @@ function renderSeats(g){
  }
 }
 const scheduleDayName=date=>['일','월','화','수','목','금','토'][new Date(date+'T12:00:00').getDay()];
+const fixtureLabel=id=>{const f=FIXTURES.find(x=>x.id===id);return f?.date?`${f.date.slice(5)}(${scheduleDayName(f.date)}) ${f.period}교시`:'일정 미정'};
 const scheduleEntries=FIXTURES;
 function renderSchedule(){
  for(let num=1;num<=3;num++){
@@ -293,18 +314,19 @@ function renderSchedule(){
    list.replaceChildren();
    const items=scheduleEntries.filter(f=>f.g===num+'학년').sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.period??99)-(b.period??99));
    for(const f of items){
-     const t=teams(f.id),o=score(f.id);
+     const t=teams(f.id),o=score(f.id),winning=winner(f.id);
      const row=document.createElement('div');row.className='miniGame';
-     const summary=document.createElement('div');
-     const when=document.createElement('div');when.className='miniDate';
-     when.textContent=f.date?`${f.date.slice(5)}(${scheduleDayName(f.date)}) ${f.period}교시 · ${labels[f.id]}`:`일정 미정 · ${labels[f.id]}`;
-     const match=document.createElement('div');match.className='miniTeams';match.textContent=`${fmt(t?.[0])} VS ${fmt(t?.[1])}`;
+     const summary=document.createElement('div');summary.className='miniSummary';
+     const when=document.createElement('span');when.className='miniDate';when.textContent=fixtureLabel(f.id);
+     const match=document.createElement('span');match.className='miniTeams';match.textContent=`${fmt(t?.[0])} VS ${fmt(t?.[1])}`;
      summary.append(when,match);
-     if(o||f.id==='G3_W'){const result=document.createElement('div');result.className='miniResult';result.textContent=f.id==='G3_W'?'1반 승':scoreLabel(f.id);summary.append(result)}
-     const button=document.createElement('button');button.type='button';button.textContent=o?'수정':'입력';button.disabled=!t?.every(known);button.onclick=()=>openScore(f.id);
+     const button=document.createElement('button');button.type='button';
+     button.className=winning?'winBadge':'';
+     button.textContent=winning?`${winning}반 승`:'입력';
+     button.disabled=!t?.every(known);button.onclick=()=>openScore(f.id);
      row.append(summary,button);list.append(row);
    }
-   if(num<3){const note=document.createElement('div');note.className='miniEmpty';note.textContent='준결승 · 결승 일정 미정';list.append(note)}
+   if(num===1){const note=document.createElement('div');note.className='miniEmpty';note.textContent='준결승 · 결승 일정 미정';list.append(note)}
  }
 }
 function renderAll(){renderBalanced('g1');renderBalanced('g2');renderG3();renderSeats('g2');renderSeats('g3');renderSchedule()}
@@ -316,6 +338,38 @@ function openScore(id){
  if(!t?.every(known)){alert('먼저 참가 반을 배치하거나 이전 경기 결과를 입력해 주세요.');return}
  const rows=document.createElement('div');
  const previous=res(id)||[];
+ // 1학년은 승리 반 선택 + 점수차 한 칸만 입력 (기존 두 점수 기록도 정상 표시).
+ if(id.startsWith('G1_')){
+   const chooser=document.createElement('div');chooser.className='grade1Winner';
+   chooser.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0';
+   const title=document.createElement('b');title.textContent='승리 학급';chooser.append(title);
+   const prevScore=score(id);let selectedWinner=prevScore?.winner??t[0];
+   for(const n of t){
+     const btn=document.createElement('button');btn.type='button';btn.className='btn secondary';
+     btn.textContent=n+'반 승';
+     const paint=()=>{for(const b of chooser.querySelectorAll('button'))b.style.background=Number(b.dataset.winner)===selectedWinner?'#a3e635':'#284b34',b.style.color=Number(b.dataset.winner)===selectedWinner?'#10230b':'white'};
+     btn.dataset.winner=n;btn.onclick=()=>{selectedWinner=n;paint()};chooser.append(btn);
+     paint();
+   }
+   const row=document.createElement('div');row.className='scoreRow';row.style.gridTemplateColumns='78px 1fr';
+   const lab=document.createElement('b');lab.textContent='점수 차';
+   const margin=document.createElement('input');margin.type='number';margin.min='1';margin.max='999';margin.placeholder='예: 5점차';
+   if(previous.length)margin.value=Math.abs((+previous[0][0]||0)-(+previous[0][1]||0))||'';
+   row.append(lab,margin);rows.append(chooser,row);
+   showModal(`${labels[id]} · ${fmt(t[0])} VS ${fmt(t[1])}`,'승리한 반을 선택하고 점수 차만 입력하세요.',rows,()=>{
+     const difference=Number(margin.value);
+     if(margin.value===''||!Number.isInteger(difference)||difference<=0||difference>999)return '점수 차를 1 이상의 정수로 입력해 주세요.';
+     const newRows=selectedWinner===t[0]?[[difference,0]]:[[0,difference]];
+     store.results[id]=newRows;store.resultTeams||={};store.resultTeams[id]=t;
+     localSave();cloudSave(id,{result:newRows.map(([a,b])=>({a,b})),teams:t});
+     hideModal();renderAll();return null;
+   },{deleteAction:()=>{
+     if(!confirm('이 경기 결과를 삭제할까요?'))return;
+     delete store.results[id];delete store.resultTeams?.[id];
+     localSave();cloudSave(id,{result:null,teams:null});hideModal();renderAll();
+   }});
+   return;
+ }
  const single=isSingleScore(id);
  const count=single?1:3;
  for(let i=0;i<count;i++){
