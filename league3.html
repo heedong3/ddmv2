@@ -148,12 +148,14 @@ const FIXTURES=[
  {id:'G2_Q2',g:'2학년',date:'2026-12-28',period:3},
  {id:'G2_Q3',g:'2학년',date:'2026-12-28',period:5},
  {id:'G2_Q4',g:'2학년',date:'2026-12-24',period:3},
+ {id:'G2_S1',g:'2학년',date:'2026-12-29',period:2},
+ {id:'G2_S2',g:'2학년',date:'2026-12-29',period:4},
  {id:'G3_W',g:'3학년',date:'2026-12-24',period:5},
  {id:'G3_Q',g:'3학년',date:'2026-12-28',period:4},
  {id:'G3_S',g:'3학년',date:'2026-12-29',period:7},
  {id:'G3_F',g:'3학년',date:'2026-12-31',period:5}
 ];
-const UNSCHEDULED=['G1_S1','G1_S2','G1_F','G2_S1','G2_S2','G2_F'];
+const UNSCHEDULED=['G1_S1','G1_S2','G1_F','G2_F'];
 const store={results:{},viewers:{},slots:{}};
 let firebase=null, selected=null, kind=null, modalSave=null, pending=new Set(), hydrated=false;
 try{const prior=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(store,prior)}catch{}
@@ -207,21 +209,21 @@ function renderBalanced(g){
  const base=[];
  for(let i=0;i<4;i++){
    if(g==='g1'&&i===3){
-     label(svg,centers[i],195,'2반','award');
-     base.push({cx:centers[i],top:167,bottom:213,bye:true});continue;
+     label(svg,centers[i],206,'2반','award');
+     base.push({cx:centers[i],top:178,bottom:224,bye:true});continue;
    }
-   base.push(node(svg,{id:qIds[i],x:centers[i]-nodeW/2,y:167,w:nodeW,h:nodeH}));
+   base.push(node(svg,{id:qIds[i],x:centers[i]-nodeW/2,y:178,w:nodeW,h:nodeH}));
  }
  const semis=[];
  for(let i=0;i<2;i++){
    const cx=(base[2*i].cx+base[2*i+1].cx)/2;
-   const p=node(svg,{id:rounds[g][1][i],x:cx-nodeW/2,y:96,w:nodeW,h:nodeH});semis.push(p);
+   const p=node(svg,{id:rounds[g][1][i],x:cx-nodeW/2,y:97,w:nodeW,h:nodeH});semis.push(p);
    link(svg,base[2*i].cx,base[2*i].top,p.cx,p.bottom,!!winner(qIds[2*i]));
    link(svg,base[2*i+1].cx,base[2*i+1].top,p.cx,p.bottom,!!(g==='g1'&&i===1||winner(qIds[2*i+1])));
  }
- const top=node(svg,{id:rounds[g][2][0],x:370-nodeW/2,y:24,w:nodeW,h:nodeH});
+ const top=node(svg,{id:rounds[g][2][0],x:370-nodeW/2,y:16,w:nodeW,h:nodeH});
  for(const p of semis)link(svg,p.cx,p.top,top.cx,top.bottom);
- label(svg,370,14,'👑','award');
+ label(svg,370,11,'👑','award');
 
  svg.querySelectorAll('path').forEach(path=>svg.insertBefore(path,svg.firstChild));
 }
@@ -271,7 +273,7 @@ function renderG3(){
 }
 // 2학년 관람 신청은 경기별로 분리하며, 기존 3학년 관람 신청은 유지합니다.
 const viewerGroups={
- g2:[['G2_Q4','12/24 · 5반 VS 1반'],['G2_Q1','12/24 · 3반 VS 2반'],['G2_Q2','12/28 · 7반 VS 6반'],['G2_Q3','12/28 · 8반 VS 4반']],
+ g2:[['G2_Q4','12/24 · 5반 VS 1반'],['G2_Q1','12/24 · 3반 VS 2반'],['G2_Q2','12/28 · 7반 VS 6반'],['G2_Q3','12/28 · 8반 VS 4반'],['G2_S1','12/29 · 2반 VS 7반'],['G2_S2','12/29 · 4반 VS 5반']],
  g3:[['G3_W','와일드카드'],['G3_Q','준준결승'],['G3_S','준결승'],['G3_F','결승']]
 };
 function renderSeats(g){
@@ -279,7 +281,7 @@ function renderSeats(g){
  const oldFocus=document.activeElement;
  const focusKey=oldFocus?.dataset?.seatid,focusIndex=oldFocus?.dataset?.seatindex;
  host.replaceChildren();
- for(const [id,labelText] of viewerGroups[g]){
+ for(const [id,labelText] of viewerGroups[g].filter(([id])=>g!=='g2'||visibleFixture(id,koreaToday()))){
   const row=document.createElement('div');row.className='seatRow';
   const description=document.createElement('div');
   description.innerHTML=`<div class="seatLabel">${labelText}</div>`;
@@ -305,6 +307,17 @@ function renderSeats(g){
   focus?.focus({preventScroll:true});
  }
 }
+// 학교 운영 시간대(한국)를 기준으로 날짜가 지난 1·2학년 경기만 화면에서 숨깁니다.
+// 저장된 경기 결과와 관람 학급 데이터는 지우지 않습니다.
+function koreaToday(){
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const p=Object.fromEntries(parts.filter(v=>v.type!=='literal').map(v=>[v.type,v.value]));
+ return `${p.year}-${p.month}-${p.day}`;
+}
+const visibleFixture=(id,today)=>{
+ const entry=FIXTURES.find(f=>f.id===id);
+ return !entry?.date || entry.date>=today;
+};
 const scheduleDayName=date=>['일','월','화','수','목','금','토'][new Date(date+'T12:00:00').getDay()];
 const fixtureLabel=id=>{const f=FIXTURES.find(x=>x.id===id);return f?.date?`${f.date.slice(5)}(${scheduleDayName(f.date)}) ${f.period}교시`:'일정 미정'};
 const scheduleEntries=FIXTURES;
@@ -312,7 +325,7 @@ function renderSchedule(){
  for(let num=1;num<=3;num++){
    const list=document.getElementById('scheduleG'+num);if(!list)continue;
    list.replaceChildren();
-   const items=scheduleEntries.filter(f=>f.g===num+'학년').sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.period??99)-(b.period??99));
+   const items=scheduleEntries.filter(f=>f.g===num+'학년'&&(num===3||!f.date||f.date>=koreaToday())).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.period??99)-(b.period??99));
    for(const f of items){
      const t=teams(f.id),o=score(f.id),winning=winner(f.id);
      const row=document.createElement('div');row.className='miniGame';
@@ -418,5 +431,14 @@ async function cloudSave(id,fields){localSave();if(!firebase){status('Firebase�
 async function initFirebase(){try{const [{initializeApp},{getFirestore,collection,doc,onSnapshot,setDoc,serverTimestamp}]=await Promise.all([import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js')]);const app=initializeApp(firebaseConfig,'ddm-tournament-2026');const db=getFirestore(app);firebase={db,collection,doc,onSnapshot,setDoc,serverTimestamp};onSnapshot(collection(db,COLLECTION),snapshot=>{let modified=false;for(const change of snapshot.docChanges()){const id=change.doc.id;if(!id.startsWith(PREFIX)||pending.has(id))continue;const key=id.slice(PREFIX.length);const data=change.type==='removed'?{}:change.doc.data();if(key.startsWith('META_')){const g=key.slice(5);if(Object.hasOwn(defaults,g)&&!FIXED_GRADES.has(g)&&Array.isArray(data.slots)){store.slots[g]=data.slots;modified=true}continue}if(!(Object.values(rounds).flat(2).includes(key)||viewerGroups.g2.concat(viewerGroups.g3).some(row=>row[0]===key)))continue;if(Array.isArray(data.result)&&data.result.length){store.results[key]=data.result.map(r=>Array.isArray(r)?r:[r.a,r.b]);if(Array.isArray(data.teams)){store.resultTeams||={};store.resultTeams[key]=data.teams}}else{delete store.results[key];delete store.resultTeams?.[key]}if(Array.isArray(data.viewers))store.viewers[key]=data.viewers;modified=true}if(modified){localSave();if(!document.getElementById('modalBack').classList.contains('open')&&!document.activeElement?.matches('[data-seatid]'))renderAll()}status('Firebase 연결됨 · 기기 간 실시간 공유 중')},e=>{console.error(e);status('Firebase 읽기 실패: '+e.message,true)});
  }catch(e){console.error(e);status('Firebase 연결 실패: '+e.message,true)}}
 renderAll();initFirebase();window.addEventListener('resize',()=>{});
+// 페이지를 켜 둔 상태에서도 자정이 지나면 1·2학년 목록을 자동 갱신합니다.
+let lastVisibleDay=koreaToday();
+setInterval(()=>{
+ const today=koreaToday();
+ if(today===lastVisibleDay)return;
+ lastVisibleDay=today;
+ renderSchedule();
+ renderSeats('g2');
+},60*1000);
 </script>
 </body></html>
