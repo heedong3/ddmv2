@@ -5,105 +5,123 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DDM KOREAN SERIES · 학년별 토너먼트</title>
 <style>
-:root{--bg:#080d0a;--card:#102319;--card2:#142e20;--line:#28513a;--lime:#a3e635;--text:#eff9ef;--muted:#a0b9a7}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% 0,#173c26,var(--bg) 55%);color:var(--text);font-family:system-ui,'Malgun Gothic',sans-serif}
-header{border-bottom:1px solid var(--line)}.headInner{max-width:1900px;margin:auto;display:flex;align-items:center;gap:14px;padding:9px 19px;min-height:77px}.headInner img{width:72px;height:72px;object-fit:contain}.headInner h1{margin:0;font-size:clamp(23px,2.6vw,36px);white-space:nowrap;line-height:1}.subTitle{margin-left:12px;padding-left:18px;border-left:1px solid var(--line)}.eyebrow{font-size:11px;color:var(--lime);letter-spacing:2px;font-weight:800}.subTitle p{font-size:12px;margin:4px 0 0;color:var(--muted)}
-.wrap{max-width:1900px;margin:10px auto;padding:0 12px}.grade{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,.65fr);gap:10px;margin-bottom:10px;align-items:stretch}.panel{min-width:0;background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:11px 15px;box-shadow:0 12px 30px #0002}.panel h2{font-size:18px;margin:0;line-height:1.3;display:flex;align-items:center;gap:9px}.panel h2 small{font-size:11px;color:var(--muted);font-weight:500;margin-left:auto}.barHead{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:32px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{background:#214531;border:1px solid #3b6a47;color:#dcefdc;border-radius:7px;padding:5px 9px;font-weight:700;font-size:11px;cursor:pointer}.chip:hover{border-color:var(--lime)}.chip:focus-visible,.matchNode:focus-visible{outline:2px solid var(--lime)}.helper{font-size:11px;color:#95b49a;margin:3px 0 0}.bracketScroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#477050 #102319}.bracketCanvas{display:block;width:100%;min-width:710px;height:auto;cursor:default}.bracketCanvas.long{min-width:700px}.lineLink{stroke:#7db394;stroke-width:2;fill:none;opacity:.85}.lineLink.ready{stroke:#c4f681;stroke-width:2.5}.svgNode rect{fill:#11281b;stroke:#558365;stroke-width:1.3;rx:8}.svgNode.ready rect{stroke:#9ee357;fill:#193c25}.svgNode{cursor:pointer}.svgNode:hover rect{stroke:#ccff8c;stroke-width:2}.svgNode text{fill:#f1fff1;font-family:system-ui,'Malgun Gothic',sans-serif;pointer-events:none}.svgNode .nodeTitle{fill:#adc9ad;font-size:11px}.svgNode .teams{font-size:16px;font-weight:800}.svgNode .versus{fill:#a3e635}.svgNode .result{fill:#aff273;font-size:11px}.roundLabel{fill:#83ad8a;font-size:11px;font-weight:750}.award{fill:#dbfbb5;font-size:14px;font-weight:900}.noteLabel{font-size:12px;fill:#c6e5ca}
-.side{display:flex;flex-direction:column;gap:10px}.prizeBox{display:grid;grid-template-rows:auto 1fr;position:relative;overflow:hidden;min-height:280px;background:radial-gradient(ellipse at 60% 70%,#357a3240,transparent 70%),linear-gradient(145deg,var(--card2),var(--card))}.prizeCenter{display:flex;align-items:center;gap:12px;justify-content:center;min-height:230px}.prizeImage{width:min(55%,220px);max-height:250px;object-fit:contain;filter:drop-shadow(0 0 15px #9be85633)}.prizeWords{text-align:center}.prizeWords strong{display:block;color:var(--lime);font-size:clamp(19px,2vw,29px);line-height:1.1}.prizeWords p{color:#c9dec9;font-size:13px}.prizeWords .laurel{color:#d6ee6b;font-size:24px;margin-bottom:7px}.seatPanel{min-height:260px}.seatRows{display:flex;flex-direction:column;gap:8px;margin-top:9px}.seatRow{display:grid;grid-template-columns:125px minmax(0,1fr);align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#0d2115}.seatLabel{font-size:13px;color:var(--lime);font-weight:850}.seatSub{font-size:10px;font-weight:500;color:#a9bdb0;margin-top:3px}.seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.seatField{text-align:center}.seatField label{display:block;font-size:10px;color:#a6baa9;margin-bottom:3px}.seatField input{color:#f6fff7;background:#09190f;border:1px solid #41664d;border-radius:7px;padding:6px 2px;text-align:center;width:100%;font:700 13px system-ui,'Malgun Gothic',sans-serif;min-width:0}.seatField input:focus{outline:2px solid var(--lime)}.seatNote{font-size:10px;color:var(--muted);margin:9px 0 0}.status{font-size:11px;color:#b5d9b6;margin-top:5px;min-height:16px}.status.error{color:#ffbaba}.footer{text-align:center;color:#71967b;padding:8px 0 14px;font-size:12px}
-.modalBack{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:100;padding:16px}.modalBack.open{display:grid}.modal{width:min(510px,100%);border-radius:17px;padding:23px;background:#122b1e;border:1px solid #65916e;box-shadow:0 22px 60px #0007}.modal h2{margin:0 0 7px;font-size:21px}.modal p{color:#a7c6af;margin:0 0 13px;font-size:12px}.scoreRow{display:grid;grid-template-columns:70px 1fr 25px 1fr;align-items:center;gap:8px;margin:11px 0}.scoreRow input,.slotSelect{background:#09190f;border:1px solid #42664f;border-radius:7px;color:white;padding:8px;width:100%;min-width:0;font:inherit;text-align:center}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.btn{cursor:pointer;padding:9px 14px;border-radius:8px;background:#a3e635;color:#15240c;border:0;font-weight:900}.btn.secondary{background:#294b36;border:1px solid #497353;color:#e9f8eb}.invalid{font-size:12px;color:#ffb2aa;min-height:17px}.slotGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.slotCell label{display:block;color:#b9d5bd;font-size:12px;margin-bottom:4px}.explainer{color:#a2bba4;font-size:11px;margin-top:8px}
-@media(max-width:1100px){.grade{grid-template-columns:1fr}.prizeBox{min-height:210px}.prizeCenter{min-height:150px}.prizeImage{max-height:150px}.seatPanel{min-height:0}.bracketCanvas{min-width:730px}}
-@media(max-width:630px){.headInner{padding:9px;gap:7px}.headInner img{width:49px;height:49px}.headInner h1{font-size:clamp(17px,5vw,24px)}.subTitle{padding-left:8px;margin-left:3px}.eyebrow{font-size:8px}.subTitle p{font-size:9px}.wrap{padding:0 8px}.panel{padding:10px}.panel h2{font-size:16px}.barHead{align-items:flex-start;flex-wrap:wrap}.seatRow{grid-template-columns:1fr}.seatLabel{margin-bottom:2px}.seatField input{font-size:12px}.slotGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* 확정 일정 추가: 기존 학년별 토너먼트 패널 배치는 유지 */
-.schedulePanel{margin-bottom:10px}.scheduleTools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:9px 0}
-.scheduleTools input{background:#09190f;color:#f0fff0;border:1px solid #42664f;border-radius:8px;padding:6px 9px;font:700 12px system-ui,'Malgun Gothic',sans-serif;color-scheme:dark}
-.scheduleList{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
-.scheduleItem{border:1px solid #315b3c;background:#0c2115;border-radius:10px;padding:9px 11px;display:flex;align-items:center;gap:11px;min-width:0}
-.scheduleItem .when{min-width:66px;font-size:11px;color:#afd4ae;line-height:1.5}
-.scheduleItem .what{min-width:0;flex:1}.scheduleItem .what strong{display:block;font-size:14px;color:#e6ffe5}.scheduleItem .what small{display:block;color:#97ba9c;font-size:11px;margin-top:3px}
-.scheduleItem .outcome{display:block;color:#a3e635;font-size:11px;font-weight:800;margin-top:4px}
-.scheduleItem button{flex:none;background:#a3e635;color:#0a220e;border:0;border-radius:7px;padding:7px 9px;font-weight:850;cursor:pointer;font-size:11px}
-.scheduleItem button:disabled{opacity:.4;cursor:default}.scheduleEmpty{font-size:13px;color:#a0b9a7;padding:12px 0}
-@media(max-width:630px){.scheduleList{grid-template-columns:1fr}.schedulePanel h2 small{display:none}}
-
-/* 3페이지 TV 전광판: 학년별 [토너먼트][경기 일정][우승상품/관람신청] */
-.grade{grid-template-columns:minmax(0,1.48fr) minmax(215px,.64fr) minmax(290px,.84fr);gap:8px;margin-bottom:7px;align-items:stretch}
-.panel{padding:7px 10px;border-radius:11px}
-.barHead{min-height:25px}.panel h2{font-size:16px;line-height:1.15}.panel h2 small{font-size:10px}
-.helper{margin:2px 0 1px;font-size:10px;line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bracketScroll{overflow:hidden}.bracketCanvas,.bracketCanvas.long{width:100%;min-width:0;height:170px;max-height:170px;display:block}
-/* 선을 굵게 하면서 노드 테두리도 더 선명하게 */
-.svgNode .nodeTitle{font-size:11px}.svgNode .teams{font-size:15px}.svgNode .result{font-size:10px}.award{font-size:13px}.roundLabel{font-size:10px}.noteLabel{font-size:10px}
-.lineLink{stroke-width:3.7;opacity:1}.lineLink.ready{stroke-width:4.4}
-.svgNode rect{stroke-width:2.6}.svgNode:hover rect{stroke-width:3.6}
-.scheduleMini{min-width:0;overflow:hidden}.scheduleMini h2{margin:0 0 5px}.scheduleMini .miniList{display:flex;flex-direction:column;gap:4px}
-.miniGame{border:1px solid #315b3c;background:#0c2115;border-radius:7px;padding:5px 6px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center;min-width:0}
-.miniGame .miniDate{font-size:10px;color:#a9d6ae;line-height:1.25}.miniGame .miniTeams{font-size:12px;font-weight:800;color:#edffea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.miniGame .miniResult{font-size:10px;color:var(--lime);font-weight:800}
-.miniGame button{border:1px solid #aedc5c;border-radius:5px;background:var(--lime);color:#14230b;font-size:10px;font-weight:900;padding:5px 6px;cursor:pointer}
-.miniGame button:disabled{opacity:.45;cursor:default}.miniEmpty{font-size:11px;color:var(--muted)}
-.prizeBox{min-height:0;display:flex;flex-direction:column}.prizeBox h2{margin:0}
-.prizeCenter{min-height:0;flex:1;gap:7px}.prizeImage{width:min(45%,120px);max-height:145px}
-.prizeWords strong{font-size:18px}.prizeWords p{font-size:11px;margin:5px 0}.prizeWords .laurel{font-size:19px;margin:0}
-.seatPanel{min-height:0}.seatPanel h2{font-size:15px}.seatRows{margin-top:5px;gap:4px}
-.seatRow{grid-template-columns:78px minmax(0,1fr);gap:5px;padding:4px 5px;border-radius:7px}
-.seatLabel{font-size:11px}.seatSub{font-size:9px;margin-top:0}.seats{gap:3px}.seatField label{font-size:9px;margin-bottom:1px}.seatField input{font-size:11px;padding:3px 1px}
-.seatNote{font-size:9px;margin:4px 0 0}.status{margin-top:1px;min-height:12px;font-size:10px}
-.headInner{min-height:62px;padding:4px 14px}.headInner img{width:59px;height:59px}.headInner h1{font-size:clamp(22px,2.6vw,34px)}
-.wrap{margin:6px auto;padding:0 8px}.footer{padding:3px 0 5px;font-size:10px}
-@media(min-width:1151px) and (max-height:850px){
- .headInner{min-height:55px;padding:2px 12px}.headInner img{width:52px;height:52px}
- .grade{gap:6px;margin-bottom:5px}.panel{padding:5px 8px}
- .barHead{min-height:22px}.bracketCanvas,.bracketCanvas.long{height:149px;max-height:149px}
- .seatRows{gap:3px;margin-top:3px}.seatRow{padding:3px 4px}.seatField input{padding:2px 1px}
- .prizeImage{max-height:120px}.helper{font-size:9px}.miniGame{padding:3px 5px}
- .footer{padding:2px}
+:root{--bg:#080e0a;--card:#10271b;--card2:#132f20;--line:#2a4a35;--lime:#aff22d;--text:#f2f8f0;--muted:#a3baaa}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,"Malgun Gothic",sans-serif;color:var(--text)}
+body{background:#08100b;background-image:linear-gradient(165deg,#0b1b12,#070d09 74%)}
+header{height:78px;border-bottom:1px solid #294a36;background:#0b1911}
+.headInner{height:100%;max-width:1920px;margin:auto;display:flex;align-items:center;gap:15px;padding:6px 22px}
+.headInner img{width:59px;height:59px;object-fit:contain}
+.headInner h1{font-size:clamp(22px,2.7vw,38px);line-height:1;margin:0;letter-spacing:.2px;white-space:nowrap;font-weight:800}
+.subTitle{margin-left:12px;padding-left:22px;border-left:1px solid #355641}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:850;letter-spacing:1.8px}
+.subTitle p{color:#9db9a4;font-size:11px;margin:3px 0 0}
+.wrap{width:100%;max-width:1920px;margin:0 auto;padding:9px 10px 0}
+#gradesContainer{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));height:calc(100vh - 113px);min-height:570px;gap:8px}
+.grade{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.67fr) minmax(0,1.03fr);gap:8px;min-height:0}
+.panel{min-width:0;min-height:0;background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:13px;padding:10px 12px;overflow:hidden;box-shadow:none}
+.panel h2{margin:0;font-size:clamp(14px,1.02vw,19px);font-weight:800;line-height:1.25;letter-spacing:-.15px;display:flex;align-items:center;gap:5px}
+.panel h2 small{margin-left:auto;font-size:10px;font-weight:450;color:var(--muted)}
+.barHead{min-height:23px;display:flex;align-items:center;justify-content:space-between}
+.helper,.chips,.seatSub,.seatNote,.roundLabel,.noteLabel,.nodeTitle{display:none!important}
+.bracketPanel{display:flex;flex-direction:column}
+.bracketScroll{flex:1;min-height:0;display:flex;align-items:center;overflow:visible}
+.bracketCanvas,.bracketCanvas.long{display:block;width:100%;height:100%;min-width:0;min-height:0;overflow:visible}
+.lineLink,.lineLink.ready{stroke:#87b998;stroke-width:1.55;fill:none;opacity:.85;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.svgNode{cursor:pointer;outline:none}
+.svgNode rect{fill:#10241a;stroke:#5b8a69;stroke-width:1.45;rx:7;vector-effect:non-scaling-stroke}
+.svgNode.ready rect{fill:#193b26;stroke:#9bc75b}
+.svgNode:hover rect,.svgNode:focus rect{stroke:#b6ee55;stroke-width:2}
+.svgNode text{fill:#eff7ed;font-family:system-ui,"Malgun Gothic",sans-serif;pointer-events:none}
+.svgNode .teams{font-size:15px;font-weight:650}
+.svgNode .result{font-size:10.8px;font-weight:600;fill:#b0ef76}
+.award{font-size:15px;fill:#e4f3aa}
+#bracketG3 .roundLabel{display:block!important;font-size:11px;fill:#b4d5b8;font-weight:600}
+.scheduleMini{display:flex;flex-direction:column;gap:7px}
+.scheduleMini .miniList{display:flex;flex-direction:column;gap:5px;min-height:0;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#31563d transparent}
+.miniGame{display:grid;grid-template-columns:minmax(0,1fr) 45px;gap:5px;align-items:center;min-height:0;flex:1;border:1px solid #294b36;border-radius:8px;background:#0e2116;padding:5px 7px}
+.miniDate{font-size:10px;color:#abc7ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.miniTeams{font-size:clamp(12px,.9vw,15px);font-weight:760;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.miniResult{font-size:10px;color:var(--lime);margin-top:2px}
+.miniGame button,.btn{border:0;border-radius:7px;background:var(--lime);color:#13240d;font-weight:850;cursor:pointer;padding:9px 6px;font-size:11px}
+.miniGame button:disabled{opacity:.5;cursor:not-allowed}
+.miniEmpty{font-size:10px;color:var(--muted);padding:2px 1px}
+.prizeBox{display:flex;flex-direction:column}
+.prizeCenter{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;gap:24px}
+.prizeImage{max-height:100%;height:80%;width:37%;max-width:210px;object-fit:contain;filter:drop-shadow(0 10px 12px #0004)}
+.prizeWords{text-align:left}.prizeWords .laurel{font-size:25px;color:#dbe87f;margin-bottom:5px}
+.prizeWords strong{display:block;font-size:clamp(17px,1.8vw,29px);color:var(--lime);font-weight:900}
+.prizeWords p{font-size:11px;color:#bacdbb;margin:7px 0}
+.seatPanel{display:flex;flex-direction:column;gap:7px}
+.seatRows{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:5px;min-height:0;flex:1}
+.seatRow,#grade2 .seatRow{display:grid;grid-template-columns:minmax(100px,.9fr) minmax(0,1.45fr);align-items:center;gap:8px;border:1px solid #2e503c;border-radius:8px;background:#0f2519;padding:4px 7px;min-height:0}
+.seatLabel,#grade2 .seatLabel{font-size:clamp(11px,.82vw,14px);color:var(--lime);font-weight:750;line-height:1.2}
+.seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;min-width:0}
+.seatField label{display:none}
+.seatField input,#grade2 .seatField input{width:100%;min-width:0;padding:5px 1px;border-radius:6px;border:1px solid #456851;background:#09170f;color:white;text-align:center;font:650 13px system-ui,"Malgun Gothic",sans-serif}
+.seatField input:focus{outline:2px solid var(--lime)}
+.status{font-size:10px;color:#71977d;margin:3px 0;height:12px;overflow:hidden}
+.status.error{color:#ffb4a9}.footer{font-size:11px;color:#73997b;text-align:center;padding:0 0 4px}
+.modalBack{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:50;padding:14px}
+.modalBack.open{display:grid}
+.modal{width:min(470px,100%);border:1px solid #426b50;background:#10261a;border-radius:14px;padding:22px;box-shadow:0 20px 60px #0008}
+.modal h2{margin:0 0 6px;font-size:20px;font-weight:800}
+.modal p{margin:0 0 13px;font-size:12px;color:var(--muted)}
+.scoreRow{display:grid;grid-template-columns:78px 1fr 16px 1fr;align-items:center;gap:9px;margin:10px 0;font-size:13px}
+.scoreRow b{font-weight:650}
+.scoreRow input,.slotSelect{width:100%;min-width:0;border:1px solid #42664f;border-radius:7px;background:#0a1b11;color:white;padding:9px;text-align:center;font:inherit}
+.actions{display:flex;justify-content:flex-end;gap:7px;margin-top:18px}
+.btn{padding:9px 12px;font-size:13px}.btn.secondary{color:white;background:#284b34;border:1px solid #426a4e}
+.invalid{font-size:12px;color:#ffb9ad;min-height:14px}
+.slotGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.slotCell label{display:block;font-size:11px;margin-bottom:5px}
+@media(min-width:901px) and (max-height:850px){
+ header{height:70px}.headInner img{width:53px;height:53px}.wrap{padding-top:6px}
+ #gradesContainer{height:calc(100vh - 95px);min-height:510px;gap:6px}
+ .panel{padding:7px 10px;border-radius:11px}.scheduleMini{gap:5px}.scheduleMini .miniList,.seatRows{gap:4px}
+ .miniGame{padding:3px 6px}.miniGame button{padding:7px 5px}.seatRow,#grade2 .seatRow{padding:3px 5px}
 }
-@media(max-width:1150px){.grade{grid-template-columns:minmax(0,1fr) minmax(210px,.65fr)}.grade>.bracketPanel{grid-column:1/-1}.bracketCanvas,.bracketCanvas.long{height:200px;max-height:200px}.prizeBox{min-height:180px}.seatPanel{min-height:0}}
-@media(max-width:620px){.grade{grid-template-columns:1fr}.grade>.bracketPanel{grid-column:auto}.bracketCanvas,.bracketCanvas.long{height:auto;max-height:none}.scheduleMini{min-height:0}.prizeBox{min-height:180px}}
-/* 전광판 간결화: 토너먼트에 필요한 대진과 결과만 남김 */
-.svgNode .teams{font-size:16px;font-weight:850}
-.svgNode .result{font-size:11px}
-.svgNode rect{stroke-width:2.8}
-.lineLink{stroke-width:3.3}
-/* 미확정 대진은 아무 글자도 없는 빈 경기칸으로 표시 */
-/* 2학년 관람 신청: 경기 날짜 및 대진 표시, 4칸을 한 줄에 유지 */
-#grade2 .seatRow{grid-template-columns:minmax(130px,1fr) minmax(0,1.45fr);padding:3px 5px;gap:5px}
-#grade2 .seatLabel{font-size:11px;font-weight:750;white-space:nowrap}
-#grade2 .seatField label{display:none}
-#grade2 .seatField input{padding:3px 1px}
-@media(max-width:630px){#grade2 .seatRow{grid-template-columns:1fr}}
+@media(max-width:1100px){#gradesContainer{height:auto;min-height:0;display:flex;flex-direction:column}.grade{grid-template-columns:1.4fr 1fr;min-height:250px}.bracketPanel{grid-column:1/-1;min-height:200px}.bracketCanvas,.bracketCanvas.long{height:185px}.seatPanel,.prizeBox{min-height:210px}}
+@media(max-width:640px){header{height:auto;min-height:64px}.headInner{padding:8px;gap:8px}.headInner img{width:47px;height:47px}.headInner h1{font-size:19px}.subTitle{margin-left:2px;padding-left:8px}.eyebrow{font-size:8px;letter-spacing:0}.subTitle p{font-size:9px}.wrap{padding:7px}.grade{display:flex;flex-direction:column;gap:7px}.bracketPanel{min-height:190px}.scheduleMini,.seatPanel,.prizeBox{min-height:170px}.seatRow,#grade2 .seatRow{grid-template-columns:105px minmax(0,1fr)}.panel h2{font-size:16px}.miniGame{min-height:46px}}
 
-/* TV 화면 미세 조정: 2학년 일정/관람 행 높이 통일 */
-@media(min-width:1151px){
-  #grade2 .scheduleMini,#grade2 .seatPanel{display:flex;flex-direction:column;min-height:0}
-  #grade2 .scheduleMini .miniList,#grade2 .seatRows{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));flex:1;min-height:0;gap:4px}
-  #grade2 .miniGame,#grade2 .seatRow{min-height:0;height:100%;align-content:center}
-  #grade2 .seatRows{margin-top:5px}
-}
-/* 경기 네모 테두리 두께는 유지하고, 경기 사이 연결선만 얇게 */
-.lineLink,.lineLink.ready{stroke-width:1.45;opacity:.88}
+/* 경기 일정: 날짜·교시 / 대진 한 줄 + 오른쪽 승리반 배지 */
+.miniGame{grid-template-columns:minmax(0,1fr) minmax(76px,auto);gap:7px}
+.miniSummary{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap}
+.miniDate{font-size:11px;flex-shrink:0;overflow:visible;text-overflow:clip}
+.miniTeams{font-size:clamp(11px,.86vw,15px);font-weight:720;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.miniGame .winBadge{background:#b7f64c;color:#142509;border:1px solid #ceff83;border-radius:7px;padding:7px 5px;white-space:nowrap;font-size:12px;font-weight:850;cursor:pointer;min-width:78px}
+.miniGame .winBadge:disabled{background:#2e583c;color:#a6c4a6;opacity:.7;cursor:default}
+.miniGame .miniResult{font-size:10px;margin-top:3px}
+.nodeDate{fill:#aad0b1;font:500 11px system-ui,'Malgun Gothic',sans-serif;pointer-events:none}
+#grade2 .scheduleMini,#grade2 .seatPanel{height:100%;min-height:0}
+#grade2 .miniList,#grade2 .seatRows{height:100%;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
+#grade2 .miniList{display:grid;overflow:hidden}
+#grade2 .miniGame{flex:none;min-height:0}
+#grade2 .seatRows{flex:1}
+@media(max-width:1100px){#grade2 .scheduleMini,#grade2 .seatPanel{height:auto;min-height:200px}}
+@media(max-width:640px){.miniSummary{flex-wrap:wrap;gap:2px}.miniTeams{width:100%}}
+
 </style>
 </head>
 <body>
 <header><div class="headInner"><img src="logo.png" alt="DDM KOREAN SERIES 로고"><h1>DDM KOREAN SERIES</h1><div class="subTitle"><div class="eyebrow">2026 DDM VOLLEYBALL</div><p>2026학년도 구기 한마당 · 학년별 토너먼트</p></div></div></header>
-<main class="wrap">
+<main class="wrap"><div id="gradesContainer">
 <section class="grade" id="grade1">
- <div class="panel bracketPanel"><div class="barHead"><h2>🏆 1학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas" id="bracketG1" viewBox="0 0 740 215" aria-label="1학년 아래에서 위로 올라가는 토너먼트"></svg></div></div>
+ <div class="panel bracketPanel"><div class="barHead"><h2>🏆 1학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas" id="bracketG1" viewBox="0 0 740 248" aria-label="1학년 아래에서 위로 올라가는 토너먼트"></svg></div></div>
  <aside class="panel scheduleMini"><h2>📅 1학년 경기 일정</h2><div class="miniList" id="scheduleG1"></div></aside>
- <aside class="panel prizeBox"><h2>👑 1·2·3학년 공통 우승 상품</h2><div class="prizeCenter"><img class="prizeImage" src="champion-shirt-front.png" alt="DDM CHAMPION 2026 우승 기념 티셔츠" onerror="this.style.display='none'"><div class="prizeWords"><div class="laurel">🏆</div><strong>우승 티셔츠</strong><p>DDM CHAMPION 2026</p></div></div></aside>
+ <aside class="panel prizeBox"><h2>👑 우승 상품 · 1·2·3학년 공통</h2><div class="prizeCenter"><img class="prizeImage" src="champion-shirt-front.png" alt="DDM CHAMPION 2026 우승 기념 티셔츠" onerror="this.style.display='none'"><div class="prizeWords"><div class="laurel">🏆</div><strong>우승 티셔츠</strong><p>DDM CHAMPION 2026</p></div></div></aside>
 </section>
 <section class="grade" id="grade2">
- <div class="panel bracketPanel"><div class="barHead"><h2>🏆 2학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas" id="bracketG2" viewBox="0 0 740 215" aria-label="2학년 아래에서 위로 올라가는 토너먼트"></svg></div></div>
+ <div class="panel bracketPanel"><div class="barHead"><h2>🏆 2학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas" id="bracketG2" viewBox="0 0 740 248" aria-label="2학년 아래에서 위로 올라가는 토너먼트"></svg></div></div>
  <aside class="panel scheduleMini"><h2>📅 2학년 경기 일정</h2><div class="miniList" id="scheduleG2"></div></aside>
- <aside class="panel seatPanel"><h2>👀 2학년 관람 신청 <small>경기당 4개 반</small></h2><div class="seatRows" id="seatsG2"></div></aside>
+ <aside class="panel seatPanel"><h2>👀 2학년 관람 신청 </h2><div class="seatRows" id="seatsG2"></div></aside>
 </section>
 <section class="grade" id="grade3">
- <div class="panel bracketPanel"><div class="barHead"><h2>🏆 3학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas long" id="bracketG3" viewBox="0 0 740 215" aria-label="3학년 와일드카드부터 결승까지 오른쪽 위로 올라가는 토너먼트"></svg></div></div>
+ <div class="panel bracketPanel"><div class="barHead"><h2>🏆 3학년 토너먼트</h2></div><div class="bracketScroll"><svg class="bracketCanvas long" id="bracketG3" viewBox="0 0 740 248" aria-label="3학년 와일드카드부터 결승까지 오른쪽 위로 올라가는 토너먼트"></svg></div></div>
  <aside class="panel scheduleMini"><h2>📅 3학년 경기 일정</h2><div class="miniList" id="scheduleG3"></div></aside>
- <aside class="panel seatPanel"><h2>👀 3학년 관람 신청 <small>경기당 4개 반</small></h2><div class="seatRows" id="seatsG3"></div></aside>
+ <aside class="panel seatPanel"><h2>👀 3학년 관람 신청 </h2><div class="seatRows" id="seatsG3"></div></aside>
 </section>
-<div id="syncStatus" class="status" aria-live="polite">Firebase 연결 확인 중…</div>
+</div><div id="syncStatus" class="status" aria-live="polite">Firebase 연결 확인 중…</div>
 </main><div class="footer">2026 DDM KOREAN SERIES by Hee</div>
 <div class="modalBack" id="modalBack"><div class="modal"><h2 id="modalTitle"></h2><p id="modalDescription"></p><div id="modalFields"></div><div class="invalid" id="modalError"></div><div class="actions"><button class="btn secondary" id="deleteResult">결과 삭제</button><button class="btn secondary" id="closeModal">닫기</button><button class="btn" id="saveModal">저장</button></div></div></div>
 <script type="module">
@@ -150,7 +168,7 @@ const score=id=>{const r=res(id);if(!Array.isArray(r)||!r.length)return null;con
 const winner=id=>id==='G3_W'?1:(score(id)?.winner??null);
 // 1·2학년은 세트 없이 최종 점수 한 번만 표시, 3학년은 기존 점수차 방식 유지.
 const isSingleScore=id=>id.startsWith('G1_')||id.startsWith('G2_');
-const scoreLabel=id=>{const outcome=score(id);if(!outcome)return '';if(isSingleScore(id)){const row=res(id)?.[0];return `${row[0]}:${row[1]} · ${outcome.winner}반 승`}return `${outcome.winner}반 승 · +${outcome.diff}점차`};
+const scoreLabel=id=>{const outcome=score(id);if(!outcome)return '';if(id.startsWith('G1_'))return `${outcome.winner}반 승 · ${outcome.diff}점차`;if(isSingleScore(id)){const row=res(id)?.[0];return `${row[0]}:${row[1]} · ${outcome.winner}반 승`}return `${outcome.winner}반 승 · +${outcome.diff}점차`};
 function teams(id){const a=getSlots('g1'),b=getSlots('g2'),c=getSlots('g3');switch(id){
  case 'G1_Q1':return [a[0],a[1]];case 'G1_Q2':return [a[2],a[3]];case 'G1_Q3':return [a[4],a[5]];
  case 'G1_S1':return [winner('G1_Q1'),winner('G1_Q2')];case 'G1_S2':return [winner('G1_Q3'),a[6]];case 'G1_F':return [winner('G1_S1'),winner('G1_S2')];
@@ -174,33 +192,34 @@ function node(svg,{id,x,y,w=175,h=62}){
    const played=s||id==='G3_W';
    const teamY=played?y+h*.42:y+h*.58;
    g.appendChild(el('text',{x:x+w/2,y:teamY,class:'teams','text-anchor':'middle'},`${fmt(t[0])}  VS  ${fmt(t[1])}`));
-   if(played)g.appendChild(el('text',{x:x+w/2,y:y+h*.80,class:'result','text-anchor':'middle'},id==='G3_W'?'1반 승':scoreLabel(id)));
+   if(played)g.appendChild(el('text',{x:x+w/2,y:y+h*.80,class:'result','text-anchor':'middle'},id==='G3_W'?'1반 승':`${s.winner}반 승 · ${s.diff}점차`));
  }
  g.addEventListener('click',()=>openScore(id));
  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScore(id)}});
  svg.appendChild(g);
+ label(svg,x+w/2,y+h+12,fixtureLabel(id),'nodeDate');
  return {cx:x+w/2,top:y,bottom:y+h};
 }
 function renderBalanced(g){
  const svg=document.getElementById(g==='g1'?'bracketG1':'bracketG2');svg.replaceChildren();
- const qIds=rounds[g][0], nodeW=137, nodeH=49;
+ const qIds=rounds[g][0], nodeW=137, nodeH=46;
  const centers=[95,277,459,641];
  const base=[];
  for(let i=0;i<4;i++){
    if(g==='g1'&&i===3){
-     label(svg,centers[i],171,'2반 부전승','noteLabel');
-     base.push({cx:centers[i],top:146,bottom:187,bye:true});continue;
+     label(svg,centers[i],195,'2반','award');
+     base.push({cx:centers[i],top:167,bottom:213,bye:true});continue;
    }
-   base.push(node(svg,{id:qIds[i],x:centers[i]-nodeW/2,y:145,w:nodeW,h:nodeH}));
+   base.push(node(svg,{id:qIds[i],x:centers[i]-nodeW/2,y:167,w:nodeW,h:nodeH}));
  }
  const semis=[];
  for(let i=0;i<2;i++){
    const cx=(base[2*i].cx+base[2*i+1].cx)/2;
-   const p=node(svg,{id:rounds[g][1][i],x:cx-nodeW/2,y:82,w:nodeW,h:nodeH});semis.push(p);
+   const p=node(svg,{id:rounds[g][1][i],x:cx-nodeW/2,y:96,w:nodeW,h:nodeH});semis.push(p);
    link(svg,base[2*i].cx,base[2*i].top,p.cx,p.bottom,!!winner(qIds[2*i]));
    link(svg,base[2*i+1].cx,base[2*i+1].top,p.cx,p.bottom,!!(g==='g1'&&i===1||winner(qIds[2*i+1])));
  }
- const top=node(svg,{id:rounds[g][2][0],x:370-nodeW/2,y:22,w:nodeW,h:nodeH});
+ const top=node(svg,{id:rounds[g][2][0],x:370-nodeW/2,y:24,w:nodeW,h:nodeH});
  for(const p of semis)link(svg,p.cx,p.top,top.cx,top.bottom);
  label(svg,370,14,'👑','award');
 
@@ -211,12 +230,12 @@ function renderG3(){
  // 3학년: 4위 7반 vs 패자부활전 1반(1반 승) → 3위 5반 → 2위 8반 → 1위 2반.
  // 결과 및 Firebase 문서 ID(G3_W/Q/S/F)는 변경하지 않습니다.
  const stages=[
-  {id:'G3_W',label:'와일드카드',seed:7,challenger:1,x:8,y:111},
-  {id:'G3_Q',label:'준플레이오프',seed:5,challenger:winner('G3_W'),x:177,y:81},
-  {id:'G3_S',label:'플레이오프',seed:8,challenger:winner('G3_Q'),x:346,y:51},
-  {id:'G3_F',label:'결승전',seed:2,challenger:winner('G3_S'),x:515,y:21}
+  {id:'G3_W',label:'와일드카드',seed:7,challenger:1,x:8,y:136},
+  {id:'G3_Q',label:'준플레이오프',seed:5,challenger:winner('G3_W'),x:183,y:98},
+  {id:'G3_S',label:'플레이오프',seed:8,challenger:winner('G3_Q'),x:358,y:60},
+  {id:'G3_F',label:'결승전',seed:2,challenger:winner('G3_S'),x:533,y:22}
  ];
- const boxW=121,boxH=27,space=12;
+ const boxW=116,boxH=27,space=13;
  const nodes=[];
  // 연결선은 네모칸 뒤에 먼저 그립니다.
  for(let i=0;i<stages.length-1;i++){
@@ -238,8 +257,10 @@ function renderG3(){
      group.appendChild(el('rect',{x:s.x,y,width:boxW,height:boxH,rx:5}));
      if(known(n))group.appendChild(el('text',{x:s.x+boxW/2,y:y+18,class:'teams','text-anchor':'middle'},fmt(n)));
    }
+   const dateY=s.y+boxH*2+space+13;
+   label(group,s.x+boxW/2,dateY,fixtureLabel(s.id),'nodeDate');
    if(played){
-     label(group,s.x+boxW/2,s.y+boxH*2+space+13,s.id==='G3_W'?'1반 승':scoreLabel(s.id),'result');
+     label(group,s.x+boxW/2,dateY+13,s.id==='G3_W'?'1반 승':`${o.winner}반 승 · ${o.diff}점차`,'result');
    }
    group.addEventListener('click',()=>openScore(s.id));
    group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScore(s.id)}});
@@ -261,12 +282,12 @@ function renderSeats(g){
  for(const [id,labelText] of viewerGroups[g]){
   const row=document.createElement('div');row.className='seatRow';
   const description=document.createElement('div');
-  description.innerHTML=g==='g2'?`<div class="seatLabel">${labelText}</div>`:`<div class="seatLabel">${labelText}</div><div class="seatSub">4개 반 관람 입력</div>`;
+  description.innerHTML=`<div class="seatLabel">${labelText}</div>`;
   row.appendChild(description);
   const seats=document.createElement('div');seats.className='seats';
   for(let i=0;i<4;i++){
    const cell=document.createElement('div');cell.className='seatField';
-   const lab=document.createElement('label');lab.textContent=g==='g2'?'':`관람 ${i+1}`;
+   const lab=document.createElement('label');lab.textContent='';
    const inp=document.createElement('input');inp.placeholder='';inp.maxLength=12;
    inp.value=(store.viewers[id]||[])[i]||'';
    inp.dataset.seatid=id;inp.dataset.seatindex=i;
@@ -285,6 +306,7 @@ function renderSeats(g){
  }
 }
 const scheduleDayName=date=>['일','월','화','수','목','금','토'][new Date(date+'T12:00:00').getDay()];
+const fixtureLabel=id=>{const f=FIXTURES.find(x=>x.id===id);return f?.date?`${f.date.slice(5)}(${scheduleDayName(f.date)}) ${f.period}교시`:'일정 미정'};
 const scheduleEntries=FIXTURES;
 function renderSchedule(){
  for(let num=1;num<=3;num++){
@@ -292,18 +314,19 @@ function renderSchedule(){
    list.replaceChildren();
    const items=scheduleEntries.filter(f=>f.g===num+'학년').sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.period??99)-(b.period??99));
    for(const f of items){
-     const t=teams(f.id),o=score(f.id);
+     const t=teams(f.id),o=score(f.id),winning=winner(f.id);
      const row=document.createElement('div');row.className='miniGame';
-     const summary=document.createElement('div');
-     const when=document.createElement('div');when.className='miniDate';
-     when.textContent=f.date?`${f.date.slice(5)}(${scheduleDayName(f.date)}) ${f.period}교시 · ${labels[f.id]}`:`일정 미정 · ${labels[f.id]}`;
-     const match=document.createElement('div');match.className='miniTeams';match.textContent=`${fmt(t?.[0])} VS ${fmt(t?.[1])}`;
+     const summary=document.createElement('div');summary.className='miniSummary';
+     const when=document.createElement('span');when.className='miniDate';when.textContent=fixtureLabel(f.id);
+     const match=document.createElement('span');match.className='miniTeams';match.textContent=`${fmt(t?.[0])} VS ${fmt(t?.[1])}`;
      summary.append(when,match);
-     if(o||f.id==='G3_W'){const result=document.createElement('div');result.className='miniResult';result.textContent=f.id==='G3_W'?'1반 승':scoreLabel(f.id);summary.append(result)}
-     const button=document.createElement('button');button.type='button';button.textContent=o?'수정':'입력';button.disabled=!t?.every(known);button.onclick=()=>openScore(f.id);
+     const button=document.createElement('button');button.type='button';
+     button.className=winning?'winBadge':'';
+     button.textContent=winning?`${winning}반 승`:'입력';
+     button.disabled=!t?.every(known);button.onclick=()=>openScore(f.id);
      row.append(summary,button);list.append(row);
    }
-   if(num<3){const note=document.createElement('div');note.className='miniEmpty';note.textContent='준결승 · 결승 일정 미정';list.append(note)}
+   if(num===1){const note=document.createElement('div');note.className='miniEmpty';note.textContent='준결승 · 결승 일정 미정';list.append(note)}
  }
 }
 function renderAll(){renderBalanced('g1');renderBalanced('g2');renderG3();renderSeats('g2');renderSeats('g3');renderSchedule()}
@@ -315,6 +338,38 @@ function openScore(id){
  if(!t?.every(known)){alert('먼저 참가 반을 배치하거나 이전 경기 결과를 입력해 주세요.');return}
  const rows=document.createElement('div');
  const previous=res(id)||[];
+ // 1학년은 승리 반 선택 + 점수차 한 칸만 입력 (기존 두 점수 기록도 정상 표시).
+ if(id.startsWith('G1_')){
+   const chooser=document.createElement('div');chooser.className='grade1Winner';
+   chooser.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0';
+   const title=document.createElement('b');title.textContent='승리 학급';chooser.append(title);
+   const prevScore=score(id);let selectedWinner=prevScore?.winner??t[0];
+   for(const n of t){
+     const btn=document.createElement('button');btn.type='button';btn.className='btn secondary';
+     btn.textContent=n+'반 승';
+     const paint=()=>{for(const b of chooser.querySelectorAll('button'))b.style.background=Number(b.dataset.winner)===selectedWinner?'#a3e635':'#284b34',b.style.color=Number(b.dataset.winner)===selectedWinner?'#10230b':'white'};
+     btn.dataset.winner=n;btn.onclick=()=>{selectedWinner=n;paint()};chooser.append(btn);
+     paint();
+   }
+   const row=document.createElement('div');row.className='scoreRow';row.style.gridTemplateColumns='78px 1fr';
+   const lab=document.createElement('b');lab.textContent='점수 차';
+   const margin=document.createElement('input');margin.type='number';margin.min='1';margin.max='999';margin.placeholder='예: 5점차';
+   if(previous.length)margin.value=Math.abs((+previous[0][0]||0)-(+previous[0][1]||0))||'';
+   row.append(lab,margin);rows.append(chooser,row);
+   showModal(`${labels[id]} · ${fmt(t[0])} VS ${fmt(t[1])}`,'승리한 반을 선택하고 점수 차만 입력하세요.',rows,()=>{
+     const difference=Number(margin.value);
+     if(margin.value===''||!Number.isInteger(difference)||difference<=0||difference>999)return '점수 차를 1 이상의 정수로 입력해 주세요.';
+     const newRows=selectedWinner===t[0]?[[difference,0]]:[[0,difference]];
+     store.results[id]=newRows;store.resultTeams||={};store.resultTeams[id]=t;
+     localSave();cloudSave(id,{result:newRows.map(([a,b])=>({a,b})),teams:t});
+     hideModal();renderAll();return null;
+   },{deleteAction:()=>{
+     if(!confirm('이 경기 결과를 삭제할까요?'))return;
+     delete store.results[id];delete store.resultTeams?.[id];
+     localSave();cloudSave(id,{result:null,teams:null});hideModal();renderAll();
+   }});
+   return;
+ }
  const single=isSingleScore(id);
  const count=single?1:3;
  for(let i=0;i<count;i++){
